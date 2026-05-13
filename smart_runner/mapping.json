@@ -1,0 +1,14 @@
+{
+  "app/services/payment_service.py": [
+    "tests/test_payments.py"
+  ],
+  "app/services/user_service.py": [
+    "tests/test_users.py"
+  ],
+  "app/routes/payments.py": [
+    "tests/test_payments.py"
+  ],
+  "app/routes/users.py": [
+    "tests/test_users.py"
+  ]
+}
