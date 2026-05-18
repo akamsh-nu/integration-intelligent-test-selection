@@ -10,3 +10,5 @@ def create_payment(amount: float, currency: str):
 
 def get_payments():
     return payments_db
+
+# Modified for testing smart runner

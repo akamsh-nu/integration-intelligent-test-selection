@@ -20,10 +20,13 @@ def main():
         print("Changed files do not map to any specific tests. Running full regression suite.")
         sys.exit(subprocess.run([sys.executable, "-m", "pytest", "-m", "regression"]).returncode)
     
-    print(f"Selected impacted tests: {selected_tests}")
+    print(f"Selected impacted API URLs: {selected_tests}")
     
-    # Execute selected tests
-    cmd = [sys.executable, "-m", "pytest"] + selected_tests
+    # Execute selected tests for impacted URLs
+    cmd = [sys.executable, "-m", "pytest"]
+    for url in selected_tests:
+        cmd.extend(["--api-url", url])
+        
     print(f"Executing: {' '.join(cmd)}")
     
     result = subprocess.run(cmd)

@@ -12,9 +12,9 @@ def get_changed_files(base_branch="main"):
             capture_output=True, text=True, check=True
         )
         changed_files = []
-        for line in result.stdout.strip().split('\n'):
+        for line in result.stdout.splitlines():
             if line:
-                # ' M path/to/file.py' -> 'path/to/file.py'
+                # porcelain format is always 2 chars status, 1 space, path
                 filepath = line[3:].strip()
                 changed_files.append(filepath)
         return changed_files
