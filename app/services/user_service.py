@@ -1,4 +1,4 @@
-# simple in-memory storage for mock
+# simple in-memory storage for mock database
 users_db = []
 
 def create_user(name: str, email: str):

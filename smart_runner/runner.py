@@ -23,7 +23,7 @@ def main():
     print(f"Selected impacted API URLs: {selected_tests}")
     
     # Execute selected tests for impacted URLs
-    cmd = [sys.executable, "-m", "pytest"]
+    cmd = [sys.executable, "-m", "pytest", "--junitxml=api_test_report.xml"]
     for url in selected_tests:
         cmd.extend(["--api-url", url])
         
