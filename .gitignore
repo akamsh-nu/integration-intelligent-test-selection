@@ -1,3 +1,10 @@
 venv/
 __pycache__/
 .pytest_cache/
+.idea/
+*.pyc
+pytest-report.xml
+.launchable
+api_test_report.html
+api_test_report.xml
+.claude

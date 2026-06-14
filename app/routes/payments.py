@@ -10,6 +10,8 @@ class PaymentCreate(BaseModel):
 
 @router.post("/")
 def create_payment(payment: PaymentCreate):
+    # Simulate logging payment initiation
+    print(f"Initiating payment of {payment.amount} {payment.currency}")
     return payment_service.create_payment(payment.amount, payment.currency)
 
 @router.get("/")

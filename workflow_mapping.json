@@ -1,0 +1,18 @@
+{
+  "Payment Workflow": {
+    "files": [
+      "app/routes/payments.py"
+    ],
+    "tests": [
+      "tests/test_payments.py"
+    ]
+  },
+  "User Workflow": {
+    "files": [
+      "app/routes/users.py"
+    ],
+    "tests": [
+      "tests/test_users.py"
+    ]
+  }
+}

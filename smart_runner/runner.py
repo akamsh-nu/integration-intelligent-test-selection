@@ -1,36 +1,28 @@
-import sys
-import subprocess
-import os
+
+import subprocess,sys
 from smart_runner.git_analyzer import get_changed_files
-from smart_runner.selector_rules import select_tests_for_changes
+from smart_runner.llm_analyzer import analyze_impact_with_llm
+from smart_runner.workflow_registry import WorkflowRegistry
+from smart_runner.reviewbot_adapter import ReviewBot
+from smart_runner.selector import select_tests
 
 def main():
-    print("=== Intelligent API Regression Testing System ===")
-    
-    changed_files = get_changed_files()
-    if not changed_files:
-        print("No changed files detected. Running default minimal suite (smoke tests).")
-        sys.exit(subprocess.run([sys.executable, "-m", "pytest", "-m", "smoke"]).returncode)
+    changed_files=get_changed_files()
+    registry=WorkflowRegistry()
+    mapped=registry.get_workflows(changed_files)
+    llm=[]
+    # llm=analyze_impact_with_llm(changed_files) if changed_files else []
+    workflows=list(set(mapped+llm))
+    workflow_tests=registry.get_tests(workflows)
 
-    print(f"Detected changed files: {changed_files}")
-    
-    selected_tests = select_tests_for_changes(changed_files)
-    
-    if not selected_tests:
-        print("Changed files do not map to any specific tests. Running full regression suite.")
-        sys.exit(subprocess.run([sys.executable, "-m", "pytest", "-m", "regression"]).returncode)
-    
-    print(f"Selected impacted API URLs: {selected_tests}")
-    
-    # Execute selected tests for impacted URLs
-    cmd = [sys.executable, "-m", "pytest", "--junitxml=api_test_report.xml"]
-    for url in selected_tests:
-        cmd.extend(["--api-url", url])
-        
-    print(f"Executing: {' '.join(cmd)}")
-    
-    result = subprocess.run(cmd)
-    sys.exit(result.returncode)
+    risk=ReviewBot().get_risk_score(changed_files)
+    final_tests=select_tests(workflow_tests, [], risk)
 
-if __name__ == "__main__":
+    cmd=[sys.executable,"-m","pytest"]
+    if final_tests:
+        cmd.extend(final_tests)
+    cmd.append("--junitxml=pytest-report.xml")
+    subprocess.run(cmd)
+
+if __name__=="__main__":
     main()

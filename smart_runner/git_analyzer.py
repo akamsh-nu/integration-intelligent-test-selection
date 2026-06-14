@@ -8,7 +8,7 @@ def get_changed_files(base_branch="main"):
     try:
         # For simplicity in POC, let's just use `git status --porcelain` to get locally modified files
         result = subprocess.run(
-            ["git", "status", "--porcelain"],
+            ["git", "diff", "--name-only"],
             capture_output=True, text=True, check=True
         )
         changed_files = []
